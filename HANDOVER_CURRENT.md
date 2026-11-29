@@ -1,3 +1,17 @@
+# Player – AKTUÁLIS LIVE pénzügyi handover (2026-11-29)
+
+## LIVE kiadás – 2026-11-29
+**Player PR #40 LIVE main:** `7c739ae78884c8070a723cd53e4de2f7299550bd`, [Pages deployment sikeres](https://github.com/beacvolleyCC/player_application/actions/runs/46289826105). **Manager PR #108 LIVE main:** `80e80368fc29fe8a23e0400dd97297bb13635ae5`, [Pages deployment sikeres](https://github.com/beacvolleyCC/club-control-manager/actions/runs/46289810925). LIVE Supabase migráció `cc_live_player_finance_competition_pass_refresh_v1_20261129` sikeres; az új Player frissítő RPC csak jogosult csapatra és versenyzői bérletre dolgozik.
+
+- A Profil → Díjak és fizetési módok lenyitott rész első eleme a jogosultságfüggő „Pénzügyi táblázat” gomb; nincs külön magyarázó szöveg.
+- Nyitható szűrők, szűrőtörlés, kompakt mátrix; egy csapatnál nincs választó, többnél választható csapat/összes.
+- Frissítés a már importált BEAC-versenyzői bérletek egyeztetése, nem külső munkafüzet letöltése.
+- Backend SQL telepítés előtt és után változatlan: 246 pénzügyi sor, 2773 audit, 3 grant, 447 forrásbérlet. A tényleges Frissítés gombot a telepítés során nem futtattuk.
+- Manager/Player PR regresszió **10/10 + 5/5 sikeres**, LIVE negatív jogosultsági teszt PASS. **Belépett mobil/böngészős E2E továbbra is nyitott.**
+- A korábbi „TEST/draft” bejegyzések történeti állapotok, ezt a LIVE bejegyzést nem írják felül.
+
+---
+
 # Player – aktuális handover, 2026-11-29 · Pénzügyi felület finomítás (TEST)
 
 **Fejlesztési ág:** `fix/finance-ui-permissions-import-20261129`, [Player PR #40](https://github.com/beacvolleyCC/player_application/pull/40), Manager [PR #108](https://github.com/beacvolleyCC/club-control-manager/pull/108). Mindkettő draft, LIVE main **változatlan az előző pénzügyi kiadás óta**.
