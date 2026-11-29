@@ -185,7 +185,8 @@ test('Player mixed Events tab keeps Edzések as the specific type filter and ref
   assert.match(src,/typeof events!=='undefined'&&Array\.isArray\(events\)&&events\.some\(e=>e\?\.type==='Meccs'\)/);
   assert.match(src,/ccPlayerEventMatchHeader_\(e\)/);
   assert.match(src,/\$\{e\.type==='Meccs'\?ccPlayerEventMatchForm_\(e\):''\}/);
-  const token='20261116-neutral-form-v1';
+  const token=html.match(/app\.js\?v=([^\"]+)/)?.[1];
+  assert.match(token||'',/^\d{8}-[a-z0-9-]+$/);
   assert.ok(html.includes('app.js?v='+token));
   assert.ok(html.includes('styles.css?v='+token));
   assert.ok(sw.includes('club-control-player-'+token));

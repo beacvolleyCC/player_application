@@ -1,0 +1,30 @@
+name: Scoped Player finance editor QA
+on:
+  pull_request:
+    paths:
+      - app.js
+      - index.html
+      - sw.js
+      - finance-editor.html
+      - finance-editor.js
+      - finance-editor.css
+      - finance-editor-entry.js
+      - tests/player-finance-editor.test.cjs
+      - .github/workflows/player-finance-editor-qa.yml
+  push:
+    branches:
+      - feature/player-finance-editor-20261129
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js
+      - run: node --check finance-editor.js
+      - run: node --check finance-editor-entry.js
+      - run: node --test tests/player-finance-editor.test.cjs
