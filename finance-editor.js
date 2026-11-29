@@ -80,8 +80,8 @@ async function reload(){
       if(!data?.ok||!Array.isArray(data.players)||!Array.isArray(data.meta)||!Array.isArray(data.fees))throw new Error('Hiányos pénzügyi adat');
       return {...data,teamId:team.teamId};
    }));
-   state.matrices=results;render();status.textContent='';status.className='notice';
- }catch(e){status.className='notice error';status.textContent=e.message||'Nem sikerült betölteni a pénzügyi adatokat.';}finally{state.loading=false;byId('financeReload').disabled=false}
+   state.matrices=results;render();status.textContent='';status.className='notice';return true;
+ }catch(e){status.className='notice error';status.textContent=e.message||'Nem sikerült betölteni a pénzügyi adatokat.';return false;}finally{state.loading=false;byId('financeReload').disabled=false}
 }
 function openEditor(btn){
  const teamId=btn.dataset.team,playerId=btn.dataset.player,feeType=btn.dataset.fee,period=btn.dataset.month||'';
@@ -118,7 +118,8 @@ async function save(e){
     p_override_active:form.elements.overrideActive.checked
    });
    byId('financeEditDialog').close();state.editor=null;
-   await reload();ok('Befizetés mentve és naplózva.');
+   if(await reload())ok('Befizetés mentve és naplózva.');
+   else{status.className='notice error';status.textContent='Befizetés mentve, de a táblázat újraolvasása sikertelen.';}
  }catch(err){showBusy('Mentés sikertelen: '+(err.message||'Ismeretlen hiba'));}
  finally{button.disabled=false}
 }
@@ -163,8 +164,8 @@ async function refreshCompetitionPasses(){
    if(!data?.ok)throw Error('A bérletfrissítés nem erősíthető meg.');
    result.push(data);
   }
-  await reload();
-  ok('Versenyzői BEAC-bérletek egyeztetve · '+result.reduce((a,r)=>a+Number(r.updated||0)+Number(r.inserted||0),0)+' módosítás.');
+  if(await reload())ok('Versenyzői BEAC-bérletek egyeztetve · '+result.reduce((a,r)=>a+Number(r.updated||0)+Number(r.inserted||0),0)+' módosítás.');
+  else{status.className='notice error';status.textContent='BEAC-bérletek egyeztetve, de az adatok újbóli betöltése nem sikerült.';}
  }catch(e){status.className='notice error';status.textContent='A BEAC-import nem futott le: '+(e.message||'Ismeretlen hiba');}
  finally{state.importing=false;button.disabled=false}
 }
