@@ -1,6 +1,10 @@
-const CACHE='club-control-player-20261116-neutral-form-v1';
+const CACHE='club-control-player-20261129-finance-editor-v1';
 const CORE=[
   './manifest.webmanifest',
+  './finance-editor.html',
+  './finance-editor.js',
+  './finance-editor.css',
+  './finance-editor-entry.js',
   './competition-context-catalog.js',
   './statistics.js?v=20261116-neutral-form-v1',
   './statistics.css?v=20261116-neutral-form-v1',
@@ -56,7 +60,7 @@ self.addEventListener('fetch', event => {
   const url=new URL(event.request.url);
   const isAppFile = url.origin===self.location.origin && (
     event.request.mode==='navigate' ||
-    /\/(index\.html|app\.js|styles\.css|statistics\.js|statistics\.css|config\.js)$/.test(url.pathname)
+    /\/(index\.html|app\.js|styles\.css|statistics\.js|statistics\.css|config\.js|finance-editor\.html|finance-editor\.js|finance-editor\.css|finance-editor-entry\.js)$/.test(url.pathname)
   );
 
   if(isAppFile){
