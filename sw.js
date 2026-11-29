@@ -1,4 +1,4 @@
-const CACHE='club-control-player-20261129-finance-ui-v2';
+const CACHE='club-control-player-20261130-finance-theme-v1';
 const CORE=[
   './manifest.webmanifest',
   './finance-editor.html',
@@ -6,8 +6,8 @@ const CORE=[
   './finance-editor.css',
   './finance-editor-entry.js',
   './competition-context-catalog.js',
-  './statistics.js?v=20261129-finance-ui-v2',
-  './statistics.css?v=20261129-finance-ui-v2',
+  './statistics.js?v=20261130-finance-theme-v1',
+  './statistics.css?v=20261130-finance-theme-v1',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',

@@ -3,17 +3,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self';">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7b700">
 <title>Club Control – Díjak és befizetések</title>
-<link rel="stylesheet" href="./finance-editor.css">
+<link rel="stylesheet" href="./finance-editor.css?v=20261130-finance-theme-v1">
 </head><body>
-<header><div class="brand"><strong>CLUB CONTROL</strong><span>Player · Pénzügyi rögzítés</span></div><button id="financeClose" type="button" class="quiet">Bezárás</button></header>
+<header><div class="brand"><strong>CLUB CONTROL</strong><span>Player · Pénzügyi rögzítés</span></div><button id="financeClose" type="button" class="finance-back" aria-label="Vissza a Playerhez" title="Vissza a Playerhez">&times;</button></header>
 <main><div class="heading"><div><h1>Díjak és befizetések</h1></div></div>
 <div id="financeStatus" class="notice" role="status">Bejelentkezés ellenőrzése…</div>
 <section id="financeApp" hidden>
 <div class="finance-toolbar">
-<label class="finance-search">Játékos keresése<input id="financeSearch" type="search" placeholder="Név vagy e-mail" autocomplete="off"></label>
-<div class="finance-buttons"><button id="financeFilterToggle" type="button" class="quiet" aria-expanded="false" aria-controls="financeFilters"><span aria-hidden="true">▾</span> Szűrők</button><button id="financeFilterReset" type="button" class="quiet" hidden aria-label="Szűrők törlése">× Törlés</button><button id="financeReload" type="button" title="Kizárólag a versenyzői BEAC-bérleteket egyezteti a meglévő importtal">Frissítés</button></div>
+  <div class="finance-buttons">
+    <button id="financeFilterToggle" type="button" class="finance-icon-btn finance-filter-btn" aria-expanded="false" aria-controls="financeFilters" aria-label="Szűrők" title="Szűrők"><span class="finance-filter-triangle" aria-hidden="true"></span><span class="finance-filter-active-dot" aria-hidden="true"></span></button>
+    <button id="financeReload" type="button" class="finance-icon-btn finance-refresh-btn" aria-label="BEAC versenyzői bérletek frissítése" title="BEAC versenyzői bérletek frissítése"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v5h-5"/><path d="M20 11a8 8 0 1 0-2.5 5.7"/></svg></button>
+  </div>
 </div>
-<div class="filters" id="financeFilters" hidden><label id="financeTeamField">Csapat<select id="financeTeam"></select></label><label>Hónap<select id="financeMonth"><option value="">Minden hónap</option></select></label></div>
+<div class="filters" id="financeFilters" hidden>
+  <label class="finance-search">Játékos keresése<input id="financeSearch" type="search" placeholder="Név vagy e-mail" autocomplete="off"></label>
+  <label id="financeTeamField">Csapat<select id="financeTeam"></select></label>
+  <label>Hónap<select id="financeMonth"><option value="">Minden hónap</option></select></label>
+  <div class="finance-filter-actions"><button id="financeFilterReset" type="button" class="finance-filter-reset" hidden>Szűrők törlése</button></div>
+</div>
 <div id="financeTables"></div>
 <div class="legend"><span>● Fizetve</span><span>○ Fizetendő</span><span>— Elengedve</span><span>B = bérlet/tagdíj · E = edzői díj</span></div>
 </section>
@@ -30,5 +37,5 @@
 </form></dialog>
 <script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./finance-editor.js"></script>
+<script src="./finance-editor.js?v=20261130-finance-theme-v1"></script>
 </body></html>
