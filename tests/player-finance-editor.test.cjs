@@ -60,3 +60,44 @@ test('Refresh calls server-side scoped BEAC competition-pass RPC, not generic Ma
  assert.doesNotMatch(app,/cc_manager_finance_reconcile_beac_v1/);
  assert.doesNotMatch(app,/ok\('Adatok betöltve/);
 });
+
+test('Finance theme follows Player light/dark/system preference and syncs across tabs',()=>{
+ const css=fs.readFileSync('finance-editor.css','utf8');
+ assert.match(app,/localStorage\.getItem\('cc-theme-mode'\)/);
+ assert.match(app,/localStorage\.getItem\('cc-theme'\)/);
+ assert.match(app,/function syncPlayerTheme_\(\)/);
+ assert.match(app,/document\.body\.classList\.toggle\('dark',dark\)/);
+ assert.match(app,/addEventListener\('storage'/);
+ assert.match(app,/addEventListener\('focus',syncPlayerTheme_\)/);
+ assert.match(css,/body\.dark\s*\{/);
+ assert.match(css,/--bg:#0d0d0c/);
+ assert.doesNotMatch(css,/@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/);
+});
+test('Toolbar uses the Player triangle, active indicator, yellow refresh icon and expandable search',()=>{
+ const css=fs.readFileSync('finance-editor.css','utf8');
+ const toolbar=popup.split('<div class="finance-toolbar">')[1].split('<div class="filters"')[0];
+ const filterPanel=popup.split('<div class="filters" id="financeFilters" hidden>')[1].split('<div id="financeTables">')[0];
+ assert.match(toolbar,/id="financeFilterToggle"[^>]*aria-expanded="false"/);
+ assert.match(toolbar,/class="finance-filter-triangle"/);
+ assert.match(toolbar,/id="financeReload"[^>]*class="finance-icon-btn finance-refresh-btn"/);
+ assert.match(toolbar,/viewBox="0 0 24 24"/);
+ assert.doesNotMatch(toolbar,/financeSearch/);
+ assert.match(filterPanel,/id="financeSearch"/);
+ assert.match(filterPanel,/id="financeFilterReset"/);
+ assert.match(css,/finance-filter-btn\[aria-expanded="true"\] .finance-filter-triangle\s*\{\s*transform:rotate\(180deg\)/);
+ assert.match(css,/\.finance-refresh-btn\s*\{[^}]*background:var\(--brand\)/s);
+ assert.match(app,/classList\.toggle\('has-active-filter',active\)/);
+});
+test('Both email and player names retain contrast on themed surfaces',()=>{
+ const css=fs.readFileSync('finance-editor.css','utf8');
+ assert.match(css,/th\.player\s*\{[^}]*background:var\(--panel\);color:var\(--text\)/s);
+ assert.match(css,/th\.player small\s*\{[^}]*color:var\(--sub\)/s);
+ assert.match(css,/input,select\s*\{[^}]*background:var\(--input\);color:var\(--text\)/s);
+});
+test('Close icon returns to Player whether popup was script opened or URL opened directly',()=>{
+ assert.match(popup,/id="financeClose"[^>]*aria-label="Vissza a Playerhez"/);
+ assert.doesNotMatch(popup,/>Bezárás<\/button>/);
+ assert.match(app,/byId\('financeClose'\)\.addEventListener\('click'/);
+ assert.match(app,/window\.close\(\)/);
+ assert.match(app,/\.\/\?ccView=profile/);
+});
