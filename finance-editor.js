@@ -9,7 +9,7 @@ const ok=message=>{status.className='notice success';status.textContent=message;
 const showBusy=message=>{status.className='notice';status.textContent=message;};
 const FEE_TYPES=[['permission_fee','Eng.'],['beac_pass','B'],['coach_fee','E']];
 const FEE_NAMES={permission_fee:'Versenyengedély',beac_pass:'Bérlet / tagdíj',coach_fee:'Edzői díj'};
-const state={client:null,teams:[],season:'2026/27',matrices:[],editor:null,loading:false};
+const state={client:null,teams:[],season:'2026/27',matrices:[],editor:null,loading:false,importing:false};
 const monthsFor=(season)=>{
   const y=Number(String(season).slice(0,4));if(!Number.isInteger(y)||y<2000||y>2100)return [];
   return [...Array.from({length:4},(_,i)=>y+'-'+String(i+9).padStart(2,'0')),
@@ -80,8 +80,8 @@ async function reload(){
       if(!data?.ok||!Array.isArray(data.players)||!Array.isArray(data.meta)||!Array.isArray(data.fees))throw new Error('Hiányos pénzügyi adat');
       return {...data,teamId:team.teamId};
    }));
-   state.matrices=results;render();ok('Adatok betöltve · '+new Intl.DateTimeFormat('hu-HU',{timeStyle:'short'}).format(new Date()));
- }catch(e){fail(e.message||'Nem sikerült betölteni a pénzügyi adatokat.')}finally{state.loading=false;byId('financeReload').disabled=false}
+   state.matrices=results;render();status.textContent='';status.className='notice';
+ }catch(e){status.className='notice error';status.textContent=e.message||'Nem sikerült betölteni a pénzügyi adatokat.';}finally{state.loading=false;byId('financeReload').disabled=false}
 }
 function openEditor(btn){
  const teamId=btn.dataset.team,playerId=btn.dataset.player,feeType=btn.dataset.fee,period=btn.dataset.month||'';
@@ -136,16 +136,52 @@ async function boot(){
   const selector=byId('financeTeam');
   selector.innerHTML=(access.length>1?'<option value="all">Összes engedélyezett csapat</option>':'')
     +access.map(x=>'<option value="'+esc(x.teamId)+'">'+esc(x.teamName)+'</option>').join('');
+  byId('financeTeamField').hidden=access.length<=1;
   byId('financeMonth').innerHTML='<option value="">Minden hónap</option>'
     +monthsFor(state.season).map(m=>'<option value="'+m+'">'+esc(monthLabel(m))+'</option>').join('');
   app.hidden=false;await reload();
  }catch(e){fail(e.message||'Hozzáférés megtagadva.')}
 }
 byId('financeClose').addEventListener('click',()=>window.close());
-byId('financeReload').addEventListener('click',reload);
-byId('financeTeam').addEventListener('change',reload);
-byId('financeSearch').addEventListener('input',render);
-byId('financeMonth').addEventListener('change',render);
+function syncFilterReset(){
+ const chosen=byId('financeTeam').value||'all';
+ byId('financeFilterReset').hidden=!(byId('financeSearch').value.trim()||byId('financeMonth').value||(state.teams.length>1&&chosen!=='all'));
+}
+async function refreshCompetitionPasses(){
+ if(state.loading||state.importing||!state.teams.length)return;
+ state.importing=true;
+ const button=byId('financeReload');button.disabled=true;
+ showBusy('BEAC versenyzői bérletek egyeztetése…');
+ try{
+  const chosen=byId('financeTeam').value||'all';
+  const allowed=state.teams.filter(x=>chosen==='all'||x.teamId===chosen);
+  // One request per explicitly authorized team. Server-side grants are mandatory.
+  if(!allowed.length)throw Error('Nincs engedélyezett csapat.');
+  const result=[];
+  for(const team of allowed){
+   const data=await rpc('cc_player_finance_editor_refresh_passes_v1',{p_team_id:team.teamId,p_season:state.season});
+   if(!data?.ok)throw Error('A bérletfrissítés nem erősíthető meg.');
+   result.push(data);
+  }
+  await reload();
+  ok('Versenyzői BEAC-bérletek egyeztetve · '+result.reduce((a,r)=>a+Number(r.updated||0)+Number(r.inserted||0),0)+' módosítás.');
+ }catch(e){status.className='notice error';status.textContent='A BEAC-import nem futott le: '+(e.message||'Ismeretlen hiba');}
+ finally{state.importing=false;button.disabled=false}
+}
+byId('financeReload').addEventListener('click',refreshCompetitionPasses);
+byId('financeFilterToggle').addEventListener('click',()=>{
+ const panel=byId('financeFilters');panel.hidden=!panel.hidden;
+ byId('financeFilterToggle').setAttribute('aria-expanded',String(!panel.hidden));
+});
+byId('financeFilterReset').addEventListener('click',()=>{
+ byId('financeSearch').value='';byId('financeMonth').value='';
+ if(state.teams.length>1){byId('financeTeam').value='all';void reload();}
+ else render();
+ syncFilterReset();
+});
+byId('financeTeam').addEventListener('change',()=>{syncFilterReset();void reload()});
+byId('financeSearch').addEventListener('input',()=>{syncFilterReset();render()});
+byId('financeMonth').addEventListener('change',()=>{syncFilterReset();render()});
 byId('financeTables').addEventListener('click',e=>{const b=e.target.closest('button[data-fee]');if(b)openEditor(b)});
 byId('financeCancel').addEventListener('click',()=>byId('financeEditDialog').close());
 byId('financeEditForm').addEventListener('submit',save);
