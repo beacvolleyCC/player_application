@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css?v=20261129-finance-editor-v1">
-  <link rel="stylesheet" href="./statistics.css?v=20261129-finance-editor-v1">
+  <link rel="stylesheet" href="./styles.css?v=20261129-finance-ui-v2">
+  <link rel="stylesheet" href="./statistics.css?v=20261129-finance-ui-v2">
 </head>
 <body>
   <div class="login-overlay hidden" id="loginOverlay">
@@ -260,16 +260,9 @@
             <b>Fizetési adatok betöltése…</b>
           </div>
         </div>
-        <details id="profileFinanceEditorEntry" class="profile-more-details" hidden>
-          <summary>
-            <span class="profile-disclosure-label">Pénzügyi táblázat szerkesztése</span>
-            <span class="cc-outline-triangle profile-details-chevron" aria-hidden="true"></span>
-          </summary>
-          <div class="profile-more-content">
-            <p>A hozzáféréssel engedélyezett csapatok közös befizetési táblázata. Minden mentés naplózásra kerül.</p>
-            <button type="button" class="login-btn" id="openPlayerFinanceEditor">Pénzügyi táblázat megnyitása</button>
-          </div>
-        </details>
+        <div id="profileFinanceEditorEntry" class="profile-finance-action" hidden>
+          <button type="button" class="login-btn" id="openPlayerFinanceEditor">Pénzügyi táblázat</button>
+        </div>
       </div>
 
       <div class="card profile-season-card">
@@ -559,8 +552,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js?v=15.8-native-notification-swipe"></script>
   <script src="./competition-context-catalog.js?v=20261015-lc1"></script>
-  <script src="./app.js?v=20261129-finance-editor-v1"></script>
-  <script src="./finance-editor-entry.js?v=20261129-finance-editor-v1"></script>
-  <script src="./statistics.js?v=20261129-finance-editor-v1"></script>
+  <script src="./app.js?v=20261129-finance-ui-v2"></script>
+  <script src="./finance-editor-entry.js?v=20261129-finance-ui-v2"></script>
+  <script src="./statistics.js?v=20261129-finance-ui-v2"></script>
 </body>
 </html>

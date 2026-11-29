@@ -1,3 +1,15 @@
+# Player – aktuális handover, 2026-11-29 · Pénzügyi felület finomítás (TEST)
+
+**Fejlesztési ág:** `fix/finance-ui-permissions-import-20261129`, [Player PR #40](https://github.com/beacvolleyCC/player_application/pull/40), Manager [PR #108](https://github.com/beacvolleyCC/club-control-manager/pull/108). Mindkettő draft, LIVE main **változatlan az előző pénzügyi kiadás óta**.
+
+**Player:** Profil → Díjak és fizetési módok lenyitott panelben jogosult fióknál az első elem „Pénzügyi táblázat” gomb, magyarázó szöveg nélkül. Külön ablakban kisebb, jobban olvasható díjcellák és nevek, állandó kereső, nyitható szűrők, szűrőtörlés. Egyetlen engedélyezett csapat esetén nincs csapatválasztó, több esetén külön csapat/összes. A `Frissítés` a Manager repó TEST-ben telepített, csapatjogosultság-ellenőrzött `cc_player_finance_editor_refresh_passes_v1` függvényen egyezteti a meglévő BEAC versenyzői importadatot. Más díjat nem írhat. A külső munkafüzetet nem tölti le, csak a `mass_passes` már importált rekordokat használja.
+
+**QA:** 2026-11-29, commit `0d64a395`, 5/5 Player Actions PASS; Manager CI 10/10 PASS; TEST SQL szerepkörös és rollbackes egyeztetési próba PASS. PWA cache token `20261129-finance-ui-v2`.
+
+**Nyitott:** hitelesített TEST UI mobil/böngésző E2E; az új RPC **LIVE-ban nincs telepítve**, ezért a PR main merge előtt célzott LIVE SQL telepítés, jóváhagyás, új CI és QA szükséges. A TEST PIN-es bejelentkezési blokk ettől független. Visszaállítás PR revert + jogvisszavonás, pénzügyi auditadatot nem törlünk.
+
+---
+
 # Player – aktuális handover, 2026-11-29 · Pénzügyi táblázat
 
 ## Funkció és navigáció

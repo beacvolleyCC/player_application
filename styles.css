@@ -10865,3 +10865,7 @@ body.dark{
   #eventDialog .cc-event-match-form{grid-template-columns:minmax(0,1fr)}
   #eventDialog .cc-event-match-form-title{grid-column:1}
 }
+
+/* The authorized finance entry is the first action inside payment methods. */
+.profile-finance-action:not([hidden]){display:flex;padding:2px 0 8px;align-items:center}
+.profile-finance-action .login-btn{font-size:12px;min-height:36px;padding:8px 14px}
