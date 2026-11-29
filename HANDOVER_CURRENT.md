@@ -1,3 +1,15 @@
+# LIVE kiadás – Player pénzügyi UI finomítás · 2026-11-30
+
+**ÉLESÍTVE.** [PR #41](https://github.com/beacvolleyCC/player_application/pull/41) squash-merge commit: `ddbdf592fe44f53dd1bb458caa6858289fe51104`. [GitHub Pages build/deploy #46321314342](https://github.com/beacvolleyCC/player_application/actions/runs/46321314342): **SUCCESS**. Manager és Supabase pénzügyi funkció nem változott ebben a körben.
+
+**UI:** A Playerből megnyíló `finance-editor.html` a Player helyi `cc-theme-mode` (fallback: `cc-theme`, végül system) beállítását használja; automatikus frissítés témaváltásnál/storage/focus/pageshow. A pénzügyi sorok, fejlécek, e-mail szövegek, formok és szerkesztési ablak világos/sötét kontrasztos palettát kaptak. A keresés a nyitható szűrők közé került. Szűrőgomb: Player-rel egyező körvonalas/aktív kitöltött háromszög, nyitott állapotban 180 fokkal elfordul, a szűrőtörlés a panelben van. Mellette 42×42-es sárga, környilas BEAC-versenyzői frissítésikon, az eredeti csapatszűkített RPC változatlan. Jobb felül ×: scriptből nyitott ablak bezárása vagy közvetlen linknél vissza a Player profilra.
+
+**QA:** [Finance editor QA #46321228836](https://github.com/beacvolleyCC/player_application/actions/runs/46321228836): SUCCESS (szintaxis és statikus regression); további 4 PR workflow és 4 LIVE `main` workflow SUCCESS. LIVE Pages deployment SUCCESS. Nincs új SQL, pénzügyi adatírás vagy grant változás. **Nyitott:** valódi bejelentkezett asztali/iOS felületi ellenőrzés a világos/sötét téma, szűrőnyitás, ikonok és × navigáció tekintetében.
+
+**Rollback:** PR #41 revert → Pages rebuild. A korábbi bérletfrissítő RPC és pénzügyi adatbázis nem igényel visszaállítást. PWA cache token: `20261130-finance-theme-v1`.
+
+---
+
 # CLUB CONTROL PLAYER – PÉNZÜGYI UI HANDOVER · 2026-11-30
 
 **Fejlesztési ág:** `fix/player-finance-theme-filter-toolbar-20261130`; [Player PR #41](https://github.com/beacvolleyCC/player_application/pull/41).
