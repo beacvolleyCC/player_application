@@ -1029,10 +1029,13 @@ function profileScrollPaymentsToCurrent_(){
 function renderProfilePayments_(){
   const box=document.getElementById('profilePaymentsContent');
   if(!box) return;
+  // Preserve the permission-checked entry element and its event handler across HTML rerenders.
+  const financeEntry=document.getElementById('profileFinanceEditorEntry');
 
   if(currentProfileData.loaded===false){
     box.className='profile-payments-v2';
     box.innerHTML='<div class="profile-empty-block"><b>A befizetési adatok jelenleg nem érhetők el.</b></div>';
+    if(financeEntry)box.appendChild(financeEntry);
     return;
   }
 
@@ -1124,6 +1127,8 @@ function renderProfilePayments_(){
     </details>
   `;
 
+  const paymentInfo=box.querySelector('.profile-payment-info-body');
+  if(paymentInfo&&financeEntry)paymentInfo.prepend(financeEntry);
   profileScrollPaymentsToCurrent_();
 }
 
