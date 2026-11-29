@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7b700">
+<title>Club Control – Díjak és befizetések</title>
+<link rel="stylesheet" href="./finance-editor.css">
+</head><body>
+<header><div class="brand"><strong>CLUB CONTROL</strong><span>Player · Pénzügyi rögzítés</span></div><button id="financeClose" type="button" class="quiet">Bezárás</button></header>
+<main><div class="heading"><div><h1>Díjak és befizetések</h1><p>A Managerrel közös nyilvántartás. A változtatások automatikusan naplózásra kerülnek.</p></div><div class="tag">Jogosultsághoz kötött</div></div>
+<div id="financeStatus" class="notice" role="status">Bejelentkezés ellenőrzése…</div>
+<section id="financeApp" hidden>
+<div class="filters"><label>Csapat<select id="financeTeam"></select></label><label>Játékos keresése<input id="financeSearch" type="search" placeholder="Név vagy email"></label><label>Hónap<select id="financeMonth"><option value="">Minden hónap</option></select></label><button id="financeReload" type="button" class="quiet">Frissítés</button></div>
+<div id="financeTables"></div>
+<div class="legend"><span>● Fizetve</span><span>○ Fizetendő</span><span>— Elengedve</span><span>B = bérlet/tagdíj · E = edzői díj</span></div>
+</section>
+</main>
+<dialog id="financeEditDialog"><form id="financeEditForm" class="editor"><h2 id="financeEditTitle">Befizetés szerkesztése</h2><p id="financeEditSubtitle"></p>
+<label>Állapot<select name="status"><option value="due">Nincs fizetve</option><option value="paid">Fizetve</option><option value="waived">Elengedve</option><option value="prior_paid">Korábban fizetve</option></select></label>
+<label>Fizetési mód<select name="paymentMethod"><option value="">–</option><option value="online">Online</option><option value="cash">Készpénz</option><option value="revolut">Revolut</option><option value="transfer">Átutalás</option><option value="other">Egyéb</option></select></label>
+<label>Összeg (Ft)<input name="amountHuf" type="number" min="0" max="10000000"></label>
+<label>Fizetés dátuma<input name="paidAt" type="date"></label>
+<label>Kinek fizette<input name="paidTo" maxlength="100"></label>
+<label>Megjegyzés<input name="note" maxlength="500"></label>
+<label class="check"><input name="overrideActive" type="checkbox" checked> Kézi adat zárolása az automatikus importtal szemben</label>
+<div class="actions"><button type="button" class="quiet" id="financeCancel">Mégse</button><button type="submit" id="financeSave">Mentés és naplózás</button></div>
+</form></dialog>
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"></script>
+<script src="./finance-editor.js"></script>
+</body></html>
