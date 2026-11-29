@@ -4,6 +4,26 @@ const byId=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const cfg=window.CLUB_CONTROL_CONFIG||{};
 const status=byId('financeStatus'),app=byId('financeApp');
+// Reuse the Player application's explicit theme setting, not only the OS preference.
+// The standalone editor shares its origin/storage with the Player PWA.
+const systemDark=window.matchMedia?.('(prefers-color-scheme: dark)');
+function currentPlayerTheme_(){
+ try{
+  const saved=localStorage.getItem('cc-theme-mode')||localStorage.getItem('cc-theme')||'system';
+  return ['light','dark','system'].includes(saved)?saved:'system';
+ }catch(_){return 'system'}
+}
+function syncPlayerTheme_(){
+ const preference=currentPlayerTheme_();
+ const dark=preference==='dark'||(preference==='system'&&systemDark?.matches===true);
+ document.body.classList.toggle('dark',dark);
+ document.documentElement.style.colorScheme=dark?'dark':'light';
+}
+syncPlayerTheme_();
+window.addEventListener('storage',e=>{if(!e.key||e.key==='cc-theme-mode'||e.key==='cc-theme')syncPlayerTheme_()});
+window.addEventListener('focus',syncPlayerTheme_);
+window.addEventListener('pageshow',syncPlayerTheme_);
+systemDark?.addEventListener?.('change',()=>{if(currentPlayerTheme_()==='system')syncPlayerTheme_()});
 const fail=message=>{status.className='notice error';status.textContent=message;app.hidden=true;};
 const ok=message=>{status.className='notice success';status.textContent=message;};
 const showBusy=message=>{status.className='notice';status.textContent=message;};
@@ -143,10 +163,17 @@ async function boot(){
   app.hidden=false;await reload();
  }catch(e){fail(e.message||'Hozzáférés megtagadva.')}
 }
-byId('financeClose').addEventListener('click',()=>window.close());
+byId('financeClose').addEventListener('click',()=>{
+ // This is script-opened from the Player with noopener. Close the popup to reveal Player.
+ // Directly opened tabs cannot be script-closed; send those to the Player profile.
+ window.close();
+ window.setTimeout(()=>{if(!window.closed)window.location.assign('./?ccView=profile')},120);
+});
 function syncFilterReset(){
  const chosen=byId('financeTeam').value||'all';
- byId('financeFilterReset').hidden=!(byId('financeSearch').value.trim()||byId('financeMonth').value||(state.teams.length>1&&chosen!=='all'));
+ const active=!!(byId('financeSearch').value.trim()||byId('financeMonth').value||(state.teams.length>1&&chosen!=='all'));
+ byId('financeFilterReset').hidden=!active;
+ byId('financeFilterToggle').classList.toggle('has-active-filter',active);
 }
 async function refreshCompetitionPasses(){
  if(state.loading||state.importing||!state.teams.length)return;
@@ -172,7 +199,9 @@ async function refreshCompetitionPasses(){
 byId('financeReload').addEventListener('click',refreshCompetitionPasses);
 byId('financeFilterToggle').addEventListener('click',()=>{
  const panel=byId('financeFilters');panel.hidden=!panel.hidden;
- byId('financeFilterToggle').setAttribute('aria-expanded',String(!panel.hidden));
+ const button=byId('financeFilterToggle');
+ button.setAttribute('aria-expanded',String(!panel.hidden));
+ button.classList.toggle('filter-open',!panel.hidden);
 });
 byId('financeFilterReset').addEventListener('click',()=>{
  byId('financeSearch').value='';byId('financeMonth').value='';
