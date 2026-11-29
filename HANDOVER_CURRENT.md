@@ -1,3 +1,19 @@
+# CLUB CONTROL PLAYER – PÉNZÜGYI UI HANDOVER · 2026-11-30
+
+**Fejlesztési ág:** `fix/player-finance-theme-filter-toolbar-20261130`; [Player PR #41](https://github.com/beacvolleyCC/player_application/pull/41).
+
+**Kérés és változások:** A Playerből külön megnyíló `finance-editor.html` táblázat megjelenése a Player tényleges `cc-theme-mode` → `cc-theme` → system preferenciát követi, nem pusztán az operációs rendszer `prefers-color-scheme` beállítását. Módváltásnál storage/focus/pageshow eseményre frissül. Világos és sötét háttér, kártyák, fejlécek, űrlapok, játékosnevek és e-mail címek harmonizált, kontrasztos színekkel.
+
+**Kezelősáv:** csak 42×42-es Player-stílusú nyit/zár szűrőháromszög (alapesetben körvonal, aktív szűréskor kitöltött, nyitáskor 180° forgatás) és közvetlenül mellette sárga, körbeforduló nyíl ikon a meglévő BEAC versenyzői frissítésre. A játékoskeresés a lenyitható szűrőpanelben van, együtt a csapat/hónap választóval. A szűrőtörlés a panel láblécében jelenik meg aktív szűréskor. Az önálló ablak felső `×` visszalépés: script-opened ablakot bezárja; közvetlen URL-ként megnyitva `./?ccView=profile` útvonalra tér vissza.
+
+**Scope:** kizárólag frontend `finance-editor.html/.css/.js`, Player PWA cache token `20261130-finance-theme-v1`, és UI regression tesztek. **NINCS** Supabase-migráció, Manager-módosítás vagy pénzügyi adatátírás. Megmarad a `cc_player_finance_editor_refresh_passes_v1` csapatszűkített RPC és a mentési auditrendszer.
+
+**QA:** [Scoped Player finance editor QA](https://github.com/beacvolleyCC/player_application/actions/runs/46321228836) PASS (JS szintaxis + Node regressziós tesztek); további 4 Player PR workflow PASS. Negatív auth/UI és mobilon megnyitott tényleges pénzügyi tábla vizuális E2E még nincs igazolva; fontos ellenőrizni iPhone sötét/világos átállás, lenyitás, ikonok és e-mail kontraszt állapotát.
+
+**Kiadás:** PR #41 ellenőrzés után LIVE `main` + GitHub Pages; a kiadás kimenetelét külön státuszban rögzíteni kell. Korábbi handover-beli 2026-11-29 LIVE pénzügyi alapmodul megmarad.
+
+---
+
 # Player – AKTUÁLIS LIVE pénzügyi handover (2026-11-29)
 
 ## LIVE kiadás – 2026-11-29
