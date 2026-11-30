@@ -1,3 +1,15 @@
+# CLUB CONTROL PLAYER — AKTUÁLIS KÖZÖS HANDOVER · 2026-11-30
+
+**Közös hitelesített státusz:** [Manager/Player 2026-11-30 projekt-handover](https://github.com/beacvolleyCC/club-control-manager/blob/main/docs/handover/HANDOVER_20261130_PROJECT_STATUS.md). A régebbi `TEST/draft` bejegyzések történeti állapotok, az alábbiak a frissebb LIVE kiadásokon alapulnak.
+
+- **Player LIVE:** pénzügyi UI [PR #40](https://github.com/beacvolleyCC/player_application/pull/40) és téma/szűrő/ikon/`×` [PR #41](https://github.com/beacvolleyCC/player_application/pull/41) összevonva. [LIVE Pages #46321402837](https://github.com/beacvolleyCC/player_application/actions/runs/46321402837) SUCCESS. PWA cache token `20261130-finance-theme-v1`.
+- **Manager LIVE:** [PR #108](https://github.com/beacvolleyCC/club-control-manager/pull/108) szerveroldali, csapatszűkített BEAC frissítés és közös adminjogok; [PR #109](https://github.com/beacvolleyCC/club-control-manager/pull/109) 16/16 teljes-admin `mass.guests` javítás; [Pages #46390169616](https://github.com/beacvolleyCC/club-control-manager/actions/runs/46390169616) SUCCESS.
+- **Pénzügy:** Player Profil → Díjak és fizetési módok első gomb és külön táblázat, világos/sötét téma, kereső a forgó háromszög alatt, sárga frissítésikon, jogosultság szerinti csapatszűrés, auditált pénzügyi mentés. A BEAC bérletfrissítés **csak a már importált** `mass_passes` forrással egyeztet, nem tölti le a külső munkafüzetet.
+- **Még nincs igazolva:** bejelentkezett LIVE Player (különösen iOS) pénzügyi és témaváltási E2E, pozitív/negatív team-grant, audit és Managerrel egyezés; a teljes vendég-PIN/Player RSVP továbbra is fejlesztési kör (Player [PR #38](https://github.com/beacvolleyCC/player_application/pull/38) draft). V2 többnyelvű Player nem LIVE.
+- **Következő lépések:** (1) jogosult/nem jogosult Player pénzügyi UI/mentés és mobil QA; (2) vendég RSVPs és Manager névsor-egyezés; (3) közös TEST kiadási folyamat és V2 lokalizációs integráció. Rollback a PR #41/#40 érintett részének revertje és Pages újbóli kiadása, szerver- és auditadatok megőrzése.
+
+---
+
 # LIVE kiadás – Player pénzügyi UI finomítás · 2026-11-30
 
 **ÉLESÍTVE.** [PR #41](https://github.com/beacvolleyCC/player_application/pull/41) squash-merge commit: `ddbdf592fe44f53dd1bb458caa6858289fe51104`. [GitHub Pages build/deploy #46321314342](https://github.com/beacvolleyCC/player_application/actions/runs/46321314342): **SUCCESS**. Manager és Supabase pénzügyi funkció nem változott ebben a körben.
