@@ -1,3 +1,13 @@
+## 2026-12-01 – Player OTP e-mail adatvédelmi javítás (LIVE)
+
+- **Merged:** [PR #42](https://github.com/beacvolleyCC/player_application/pull/42), `7693a75903124d977dda205e07c83c77f02b6aa9`.
+- Sign-in no longer invokes anonymous `cc_player_email_eligible_v1` before sending an OTP (previously exposed e-mail membership); existing `signInWithOtp`, `verifyOtp`, new Auth account enrollment and protected bootstrap remain.
+- LIVE Supabase compatibility function `cc_player_email_eligible_v1` updated to syntax-only response with SECURITY INVOKER, so cached older Player PWA still works without leaking whether an e-mail is registered. Central source SQL versioned in Manager repo under `sql/20261201_live_player_eligibility_no_enumeration.sql`.
+- `app.js`, `index.html`, `sw.js` coordinated PWA cache token `20261201-player-login-privacy-v1`. New structural regression test `tests/player-login-email-privacy-20261201.test.cjs`; app/SW JavaScript syntax and invariant checks passed.
+- GitHub Pages deployment `46650151107` SUCCESS and four existing relevant QA workflows SUCCESS at merge commit; logged-in human E2E is pending.
+- Read-only LIVE aggregate showed 4 active players without matching Auth e-mails. `shouldCreateUser:true` deliberately retained to avoid blocking their first login; server-side Player membership/RLS checks remain mandatory.
+- Next: confirm valid first-time and returning OTP flow, unauthorized e-mail gets no Player data, failed login rate limits, iPhone PWA refresh, and later invite-only Auth onboarding plus passkey design after stable custom domain is chosen. Repository remains PUBLIC pending hosting/security transition.
+
 # CLUB CONTROL PLAYER — AKTUÁLIS KÖZÖS HANDOVER · 2026-11-30
 
 **Közös hitelesített státusz:** [Manager/Player 2026-11-30 projekt-handover](https://github.com/beacvolleyCC/club-control-manager/blob/main/docs/handover/HANDOVER_20261130_PROJECT_STATUS.md). A régebbi `TEST/draft` bejegyzések történeti állapotok, az alábbiak a frissebb LIVE kiadásokon alapulnak.
