@@ -1,0 +1,20 @@
+// Regression checks for non-enumerating Player sign-in, 2026-12-01.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const root=path.join(__dirname,'..');
+const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const version='20261201-player-login-privacy-v1';
+assert.doesNotMatch(app,/cc_player_email_eligible_v1/,'Pre-auth membership enumeration must not return');
+assert.match(app,/ccSupabase\.auth\.signInWithOtp\(/,'Supabase OTP login remains active');
+assert.match(app,/shouldCreateUser:true/,'First-time eligible players must still be able to create Auth users');
+assert.match(app,/ccSupabase\.auth\.verifyOtp\(/,'OTP verification remains active');
+assert.match(html,new RegExp('app\\.js\\?v='+version),'HTML must fetch the new app bundle');
+assert.ok(sw.includes("CACHE='club-control-player-"+version+"'"),'PWA cache version must match');
+assert.ok(app.includes("sw.js?v="+version),'Service worker registration must match');
+new vm.Script(app);
+new vm.Script(sw);
+console.log('PASS: Player login privacy and PWA cache checks');

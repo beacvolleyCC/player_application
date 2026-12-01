@@ -4174,7 +4174,7 @@ if(plannerSection==='standings'){
 }
 
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20261130-finance-theme-v1').catch(()=>{}));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20261201-player-login-privacy-v1').catch(()=>{}));
 }
 
 
@@ -5529,9 +5529,8 @@ async function startLogin(){
   try{
     if(SUPABASE_ENABLED){
       if(!ccSupabase) throw new Error('A Supabase kapcsolat nincs beállítva.');
-      const eligible=await ccSupabase.rpc('cc_player_email_eligible_v1',{p_email:email});
-      if(eligible.error) throw eligible.error;
-      if(eligible.data!==true) throw new Error('Játékos nem található.');
+      // Do not expose player membership through a pre-login email lookup.
+      // Supabase Auth proves email ownership; Player RLS/bootstrap validates membership after login.
       const {error}=await ccSupabase.auth.signInWithOtp({
         email,
         options:{shouldCreateUser:true,emailRedirectTo:window.location.origin+window.location.pathname}
@@ -5546,7 +5545,7 @@ async function startLogin(){
     showLoginStep('loginCodeStep');
   }catch(err){
     console.error(err);
-    setLoginMessage('loginMsg','A kód küldése nem sikerült. Ellenőrizd, hogy a játékos fiókja létre van-e hozva.',true);
+    setLoginMessage('loginMsg','A kód küldése nem sikerült. Próbáld újra később.',true);
   }finally{ if(btn) btn.disabled=false; }
 }
 
